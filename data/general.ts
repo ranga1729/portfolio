@@ -1,17 +1,20 @@
 import { ArticleItem, EducationItem, ExperienceItem, InstituteItem, ProjectItem, RoleItem, SocialLinkItem } from "@/types/general";
 import { Book, BookCheck, Certificate, EthernetPort, GraduationCap } from "lucide-react";
-import { SiFacebook, SiGithub, SiInstagram, SiMedium, SiLinkerd } from "react-icons/si";
+import { SiFacebook, SiGithub, SiInstagram, SiMedium } from "react-icons/si";
 import { SlSocialLinkedin } from "react-icons/sl";
 
 export const ABOUTE_ME_MAIN_TEXT = `
-  I'm a Full-stack Software Engineer specializing in ASP.NET Core, React.js, and production AI integrations. 
-  I'm experienced in architecting scalable, multi-tenant applications and deploying secure backend infrastructure with a 
-  Proven track record of translating complex business requirements into production-ready systems with a strong emphasis on clean architecture, system reliability, and code quality.
+  I’m Ranga Mudunkotuwa, a Full-Stack Software Engineer, educator, and adaptable problem-solver driven by a self-taught, inquisitive mindset. 
+  I learn by questioning assumptions, thinking critically, and breaking complex ideas down to their fundamentals, allowing me to master any new skill or domain quickly. Just as importantly, I’m deeply attuned to how people think and feel. 
+  Understanding others' thought processes allows me to connect genuinely, collaborate smoothly, and guide people toward a meaningful, shared purpose.
+  What shapes my execution across any domain is a holistic, 360-degree approach to problem-solving. 
+  Rather than viewing a product solely through a developer’s lens, I naturally step into the shoes of the customer, the business owner, and the marketer. 
+  Seeing the entire process from a bird’s-eye view gives me a complete understanding of what needs to be built—and enables me to align and lead the people around me to deliver it in the best way possible.
 `
 
 export const ABOUTE_ME_SUB_TEXT = `
-  Outside of shipping code and studies, I enjoy writing technical articles, teaching, and picking up my guitar.
-  Also I'm a free-thinker, freedom seeker, and a nature lover.
+  In software engineering, I specialize in building robust ASP.NET Core backends and responsive React/Next.js frontends, supported by Azure cloud services and modern database stacks like Supabase and Neon. 
+  Beyond writing clean code, I love architecting scalable web applications and production AI integrations that solve real-world friction and make people’s lives easier.
 `
 
 export const NAV_ITEMS = [

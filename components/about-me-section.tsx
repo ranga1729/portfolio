@@ -44,34 +44,36 @@ export default function AboutMeSection() {
         <SectionHeader title={"About Me"} />
 
         {/* Main Bio + Focus Grid */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-center justify-center">
-          {/* Left Column: Narrative Bio + Highlights + Tech Stack */}
+        <div className="flex flex-col items-center justify-center gap-12">
+          {/* Top Section: Narrative Bio */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col justify-between gap-8 lg:col-span-5"
+            className="flex w-full flex-col items-center gap-8"
           >
-            <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
-              <p className="text-lg font-medium text-foreground text-justify">
+            <div className="space-y-4 px-10 text-base leading-relaxed text-muted-foreground">
+              <p className="text-justify text-lg font-medium text-foreground">
                 {ABOUTE_ME_MAIN_TEXT}
               </p>
             </div>
           </motion.div>
 
-          {/* Right Column: 2x2 Role Bento Cards */}
+          {/* Bottom Section: Role Bento Cards */}
           <motion.div
             variants={containerVariants}
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7"
+            className="flex w-full items-center justify-center"
           >
             <motion.div
-            variants={itemVariants}
-            className="flex items-center justify-center lg:col-span-7"
-          >
-            <RoleCardsDeck />
-          </motion.div>
+              variants={itemVariants}
+              className="flex w-full items-center justify-center"
+            >
+              <RoleCardsDeck />
+            </motion.div>
           </motion.div>
         </div>
-        <div className="mx-20 text-center">
-          <p> {ABOUTE_ME_SUB_TEXT} </p>
+        <div className="space-y-4 px-10 text-base leading-relaxed text-muted-foreground">
+          <p className="text-justify text-lg font-medium text-foreground">
+            {ABOUTE_ME_SUB_TEXT}
+          </p>
         </div>
       </motion.div>
     </section>

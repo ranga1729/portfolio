@@ -1,5 +1,5 @@
-
-import { Mail, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { MdEmail } from "react-icons/md";
 
 interface EmailButtonProps {
   email: string;
@@ -17,25 +17,61 @@ export default function EmailButton({
   return (
     <a
       href={emailUrl}
-      className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/3 p-5 transition-all duration-300 hover:border-blue-500/30 hover:bg-blue-500/5"
+      aria-label="Send an email to Ranga Mudunkotuwa"
+      className="
+        group relative flex min-h-28 flex-col
+        items-center justify-center gap-3
+        rounded-xl border border-white/8
+        bg-white/2.5 px-4 py-6
+        transition-all duration-300 ease-out
+        hover:-translate-y-1
+        hover:border-blue-400/40
+        hover:bg-white/[0.07]
+        hover:shadow-[0_12px_35px_rgba(37,99,235,0.10)]
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-blue-400
+        focus-visible:ring-offset-2
+        focus-visible:ring-offset-[#08090D]
+      "
     >
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 transition-colors group-hover:bg-blue-500/15">
-        <Mail size={22} />
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-white">
-          Email
-        </p>
-        <p className="mt-1 truncate text-xs text-zinc-500">
-          Drop me an email
-        </p>
-      </div>
-
+      {/* External Action Indicator */}
       <ArrowUpRight
-        size={18}
-        className="shrink-0 text-zinc-600 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-400"
+        size={14}
+        className="
+          absolute right-3 top-3
+          text-zinc-600 opacity-0
+          transition-all duration-300
+          group-hover:-translate-y-0.5
+          group-hover:translate-x-0.5
+          group-hover:text-blue-400
+          group-hover:opacity-100
+        "
       />
+
+      {/* Email Icon */}
+      <MdEmail
+        size={25}
+        aria-hidden="true"
+        className="
+          text-zinc-400
+          transition-all duration-300
+          group-hover:scale-110
+          group-hover:text-white
+        "
+      />
+
+      {/* Label */}
+      <span
+        className="
+          font-mono text-xs tracking-wide
+          text-zinc-500
+          transition-colors duration-300
+          group-hover:text-zinc-200
+        "
+      >
+        Email
+      </span>
     </a>
   );
 }

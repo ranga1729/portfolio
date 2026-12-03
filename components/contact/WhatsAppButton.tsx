@@ -1,5 +1,5 @@
-
-import { MessageCircle, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { BsWhatsapp } from "react-icons/bs";
 
 interface WhatsAppButtonProps {
   phoneNumber: string;
@@ -17,25 +17,61 @@ export default function WhatsAppButton({
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/3 p-5 transition-all duration-300 hover:border-green-500/30 hover:bg-green-500/5"
+      aria-label="Chat with Ranga Mudunkotuwa on WhatsApp"
+      className="
+        group relative flex min-h-28 flex-col
+        items-center justify-center gap-3
+        rounded-xl border border-white/8
+        bg-white/2.5 px-4 py-6
+        transition-all duration-300 ease-out
+        hover:-translate-y-1
+        hover:border-green-400/40
+        hover:bg-white/[0.07]
+        hover:shadow-[0_12px_35px_rgba(34,197,94,0.10)]
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-green-400
+        focus-visible:ring-offset-2
+        focus-visible:ring-offset-[#08090D]
+      "
     >
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-green-500/10 text-green-400 transition-colors group-hover:bg-green-500/15">
-        <MessageCircle size={22} />
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-white">
-          WhatsApp
-        </p>
-        <p className="mt-1 truncate text-xs text-zinc-500">
-          Let's chat directly
-        </p>
-      </div>
-
+      {/* External Link Indicator */}
       <ArrowUpRight
-        size={18}
-        className="shrink-0 text-zinc-600 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green-400"
+        size={14}
+        className="
+          absolute right-3 top-3
+          text-zinc-600 opacity-0
+          transition-all duration-300
+          group-hover:-translate-y-0.5
+          group-hover:translate-x-0.5
+          group-hover:text-green-400
+          group-hover:opacity-100
+        "
       />
+
+      {/* WhatsApp Icon */}
+      <BsWhatsapp
+        size={25}
+        aria-hidden="true"
+        className="
+          text-zinc-400
+          transition-all duration-300
+          group-hover:scale-110
+          group-hover:text-white
+        "
+      />
+
+      {/* Platform Name */}
+      <span
+        className="
+          font-mono text-xs tracking-wide
+          text-zinc-500
+          transition-colors duration-300
+          group-hover:text-zinc-200
+        "
+      >
+        WhatsApp
+      </span>
     </a>
   );
 }

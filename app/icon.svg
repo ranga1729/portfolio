@@ -1,0 +1,10 @@
+<svg width="64" height="50" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RM. Logo">
+  
+  <rect width="64" height="50" fill="#121212" />
+
+  
+  <rect x="1.5" y="1.5" width="61" height="47" stroke="#525252" stroke-width="3" />
+
+  
+  <path fill-rule="evenodd" d="M6.5 8H17C21.3 8 23.7 10.8 23.7 15.3C23.7 18.8 21.9 21.4 18.8 22.3L24.1 42H18.2L13.6 23.2H12V42H6.5V8ZM12 13V18.3H16.3C18.1 18.3 19.1 17.2 19.1 15.65C19.1 14.1 18.1 13 16.3 13H12ZM27 8H32.7L38 24.5L43.3 8H49V42H44V20.5L39.4 34.5H36.6L32 20.5V42H27V8ZM51.5 36.5H57V42H51.5V36.5Z" fill="#FFFFFF" />
+</svg>

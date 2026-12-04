@@ -6,6 +6,7 @@ import Footer from "@/components/footer";
 import PersonJsonLd from "@/components/person-json-ld";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from "@vercel/analytics/next"
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const hostGrotesk = Host_Grotesk({
   variable: "--font-host-grotesk",
@@ -95,6 +96,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
   return (
     <html
       lang="en"
@@ -108,6 +111,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SpeedInsights />
         <Analytics />
       </body>
+      {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }

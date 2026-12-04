@@ -28,7 +28,7 @@ export default function InstituteCard({
         delay: 0.1 + index * 0.1,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="group flex h-full flex-col rounded-xl border border-border bg-card/70 p-6 sm:p-8 transition-colors duration-300 hover:border-accent"
+      className="group flex h-full flex-col rounded-xl border border-border bg-card/70 p-5 transition-colors duration-300 hover:border-accent sm:p-8"
     >
       {/* Institute Details */}
       <div className="mt-3">

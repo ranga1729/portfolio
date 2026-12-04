@@ -20,10 +20,10 @@ export const metadata: Metadata = {
 
 export default function ClassSchedulePage() {
   return (
-    <main className="mx-auto flex min-h-[calc(100dvh-5rem)] w-full max-w-6xl flex-1 flex-col border-x border-border bg-background px-6 py-20 sm:px-16 sm:py-24">
+    <main className="mx-auto flex min-h-[calc(100dvh-5rem)] w-full max-w-6xl flex-1 flex-col border-x border-border bg-background px-4 py-14 sm:px-8 sm:py-24 lg:px-16">
       <ClassScheduleHeader />
 
-      <div className="mt-12 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 items-stretch gap-6 sm:mt-12 sm:gap-8 lg:grid-cols-2">
         {INSTITUTE_SCHEDULES.map((institute, index) => (
           <InstituteCard
             key={institute.id}

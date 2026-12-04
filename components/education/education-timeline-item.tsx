@@ -32,7 +32,7 @@ export default function EducationTimelineItem({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.25 }}
-      className="group relative grid grid-cols-1 gap-4 pl-9 md:grid-cols-[200px_1fr] md:gap-10 md:pl-0"
+      className="group relative grid grid-cols-1 gap-3 pl-10 md:grid-cols-[200px_1fr] md:gap-10 md:pl-0"
     >
       {/* Desktop Date Label */}
       <div className="hidden md:flex md:flex-col md:items-end md:pt-5 md:text-right">

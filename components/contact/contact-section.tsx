@@ -37,27 +37,27 @@ export default function ContactSection() {
         className="pointer-events-none absolute inset-0 z-[-1] bg-linear-to-b from-[#08090D]/20 via-[#08090D]/65 to-[#08090D]"
       />
 
-      <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-16 pt-28 sm:px-10 sm:pt-36">
+      <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pb-14 pt-20 sm:px-10 sm:pb-16 sm:pt-36">
 
         {/* Section Content */}
         <div className="flex max-w-2xl flex-col items-center text-center">
-          <span className="mb-6 font-mono text-xs font-medium uppercase tracking-[0.3em] text-blue-400">
+          <span className="mb-5 font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-blue-400 sm:mb-6 sm:text-xs sm:tracking-[0.3em]">
             Get in touch
           </span>
 
-          <h2 className="font-heading text-4xl font-bold tracking-tight text-white sm:text-6xl">
-            Let's connect<span className="text-blue-400">.</span>
+          <h2 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-6xl">
+            Let&apos;s connect<span className="text-blue-400">.</span>
           </h2>
 
-          <p className="mt-6 max-w-lg text-sm leading-7 text-zinc-400 sm:text-base">
+          <p className="mt-5 max-w-lg text-sm leading-7 text-zinc-400 sm:mt-6 sm:text-base">
             Whether you have an interesting project, an opportunity,
-            or simply want to talk about technology, I'd love to hear
+            or simply want to talk about technology, I&apos;d love to hear
             from you.
           </p>
         </div>
 
         {/* Social Links */}
-        <div className="mt-14 grid w-full max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+        <div className="mt-10 grid w-full max-w-4xl grid-cols-2 gap-3 sm:mt-14 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {SOCIAL_LINKS.map((item) => (
             <SocialIcon key={item.label} {...item} />
           ))}

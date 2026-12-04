@@ -12,12 +12,6 @@ export default function ProjectTechStack({
   return (
     <div className={`flex flex-wrap gap-2 ${className}`}>
       {techStack.map((tech) => (
-        // <span
-        //   key={tech}
-        //   className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground"
-        // >
-        //   {tech}
-        // </span>
         <TechStackItem tech={tech} key={tech} />
       ))}
     </div>

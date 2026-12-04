@@ -32,26 +32,26 @@ export default function AboutMeSection() {
   return (
     <section
       id="about"
-      className="w-full scroll-mt-20 border-t border-border px-6 py-24 sm:px-16"
+      className="w-full scroll-mt-20 border-t border-border px-4 py-16 sm:px-8 sm:py-24 lg:px-16"
     >
       <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.15 }}
-        className="flex flex-col gap-16"
+        className="flex flex-col gap-10 sm:gap-16"
       >
         <SectionHeader title={"About Me"} />
 
         {/* Main Bio + Focus Grid */}
-        <div className="flex flex-col items-center justify-center gap-12">
+        <div className="flex flex-col items-center justify-center gap-10 sm:gap-12">
           {/* Top Section: Narrative Bio */}
           <motion.div
             variants={itemVariants}
             className="flex w-full flex-col items-center gap-8"
           >
-            <div className="space-y-4 px-10 text-base leading-relaxed text-muted-foreground">
-              <p className="text-justify text-lg font-medium text-foreground">
+            <div className="w-full space-y-4 px-0 text-base leading-relaxed text-muted-foreground sm:px-6 lg:px-10">
+              <p className="text-left text-base font-medium text-foreground sm:text-lg sm:text-justify">
                 {ABOUTE_ME_MAIN_TEXT}
               </p>
             </div>
@@ -70,8 +70,8 @@ export default function AboutMeSection() {
             </motion.div>
           </motion.div>
         </div>
-        <div className="space-y-4 px-10 text-base leading-relaxed text-muted-foreground">
-          <p className="text-justify text-lg font-medium text-foreground">
+        <div className="w-full space-y-4 px-0 text-base leading-relaxed text-muted-foreground sm:px-6 lg:px-10">
+          <p className="text-left text-base font-medium text-foreground sm:text-lg sm:text-justify">
             {ABOUTE_ME_SUB_TEXT}
           </p>
         </div>

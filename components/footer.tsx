@@ -14,7 +14,7 @@ export default function Footer() {
 
   return (
     <footer className="flex w-full items-center justify-center border-t border-border bg-background">
-      <div className="flex w-full max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 sm:flex-row sm:px-16">
+      <div className="flex w-full max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-center sm:flex-row sm:px-8 sm:text-left lg:px-16">
         <p className="font-mono text-xs text-muted-foreground">
           © {year} Ranga Mudunkotuwa
         </p>

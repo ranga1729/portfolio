@@ -6,7 +6,7 @@ export default function WorkExperienceSection() {
   return (
     <section
       id="experience"
-      className="w-full scroll-mt-20 border-t border-border px-6 sm:px-16 py-24"
+      className="w-full scroll-mt-20 border-t border-border px-4 py-16 sm:px-8 sm:py-24 lg:px-16"
     >
       <SectionHeader title="Experience" />
 

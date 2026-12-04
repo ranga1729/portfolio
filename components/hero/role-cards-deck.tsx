@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { motion, type PanInfo } from "motion/react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ROLES } from "@/data/general";
 import RoleCard from "./role-card";
 
@@ -76,13 +75,13 @@ export default function RoleCardsDeck() {
   };
 
   return (
-    <div className="flex w-full flex-col items-center justify-center">
+    <div className="flex w-full flex-col items-center justify-center overflow-x-clip">
       {/* Interactive Floating Deck Stage */}
       <div
         onMouseEnter={() => setIsDeckHovered(true)}
         onMouseLeave={() => setIsDeckHovered(false)}
         style={{ perspective: 1100 }}
-        className="relative mt-8 flex h-71.25 w-full max-w-107.5 items-center justify-center sm:h-75"
+        className="relative mt-6 flex h-64 w-full max-w-[18rem] items-center justify-center sm:mt-8 sm:h-75 sm:max-w-107.5"
       >
         {ROLES.map((role, idx) => {
           const stackPosition = (idx - activeIndex + total) % total;

@@ -36,9 +36,9 @@ export default function HeroSection() {
       </div>
 
       {/* Foreground Content Layer */}
-      <div className="relative z-10 w-full px-6 sm:px-16 pointer-events-none text-center">
-        <p className="font-mono text-5xl mb-5">Hello, I&apos;m ,</p>
-        <h1 className="pointer-events-auto inline-block font-heading text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] text-foreground">
+      <div className="relative z-10 w-full px-4 text-center pointer-events-none sm:px-16">
+        <p className="mb-4 font-mono text-2xl sm:mb-5 sm:text-4xl lg:text-5xl">Hello, I&apos;m ,</p>
+        <h1 className="pointer-events-auto inline-block max-w-full font-heading text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
           <DecryptedText
             text="Ranga Mudunkotuwa"
             animateOn="inViewHover"
@@ -53,15 +53,15 @@ export default function HeroSection() {
             loopDelay={2000}
             useOriginalCharsOnly={false}
             characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+"
-            parentClassName="inline-block"
+            parentClassName="inline-block max-w-full"
             className="text-foreground"
             encryptedClassName="text-muted-foreground"
             clickMode="once"
           />
         </h1>
 
-        <div className="mt-8 flex justify-center">
-          <div className="pointer-events-auto inline-flex items-baseline justify-center gap-2.5 whitespace-nowrap font-heading text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-[1.1] text-foreground">
+        <div className="mt-6 flex justify-center sm:mt-8">
+          <div className="pointer-events-auto inline-flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 font-heading text-xl tracking-tight leading-[1.1] text-foreground sm:whitespace-nowrap sm:text-3xl lg:text-4xl">
             <span className="font-mono">I&apos;m a</span>
             <RotatingText
               texts={["Developer", "Teacher", "Student", "Guitarist"]}

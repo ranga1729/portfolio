@@ -19,7 +19,7 @@ export default function CompanyProjects({ projects }: CompanyProjectsProps) {
             title={project.title}
             description={project.description}
           />
-          <ProjectTechStack techStack={project.techStack} />
+          <ProjectTechStack techStack={project.techStack} className="mb-5 mt-4 pl-1 sm:pl-6" />
           <ProjectContributions highlights={project.highlights} />
         </div>
       ))}

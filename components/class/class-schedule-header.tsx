@@ -31,14 +31,14 @@ export default function ClassScheduleHeader() {
         regarding classes and schedules.
       </p>
 
-      <div className="pt-2 flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2.5 pt-2">
         <span className="text-sm text-muted-foreground">
           For any other inquiries:
         </span>
         <a
           href={`tel:${PERSONAL_NUMBER}`}
-          aria-label="Call 0772123123 for other inquiries"
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-xs text-foreground transition-colors duration-300 hover:border-accent focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-label={`Call ${PERSONAL_NUMBER} for other inquiries`}
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 font-mono text-xs text-foreground transition-colors duration-300 hover:border-accent focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Phone
             className="h-3.5 w-3.5 text-muted-foreground"

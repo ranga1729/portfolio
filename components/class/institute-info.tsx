@@ -34,7 +34,7 @@ export default function InstituteInfo({ institute }: InstituteInfoProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Open ${institute.name} location on Google Maps`}
-              className="group/link inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 font-mono text-xs text-muted-foreground transition-colors duration-300 hover:border-accent hover:text-foreground focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group/link inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 font-mono text-xs text-muted-foreground transition-colors duration-300 hover:border-accent hover:text-foreground focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Google Maps</span>
@@ -49,7 +49,7 @@ export default function InstituteInfo({ institute }: InstituteInfoProps) {
             <a
               href={`tel:${institute.phone}`}
               aria-label={`Call ${institute.name}`}
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 font-mono text-xs text-muted-foreground transition-colors duration-300 hover:border-accent hover:text-foreground focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 font-mono text-xs text-muted-foreground transition-colors duration-300 hover:border-accent hover:text-foreground focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{institute.phone}</span>

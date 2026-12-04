@@ -31,6 +31,9 @@ export const metadata: Metadata = {
     default: "Ranga Mudunkotuwa | Full-Stack Software Engineer & ICT Tutor",
     template: "%s | Ranga Mudunkotuwa",
   },
+  verification: {
+    google: "xhtBNQ1Po2QwT9_5OeQVYZY55qvSNyIDl67J1HEZFvs",
+  },
   description:
     "Portfolio of Ranga Mudunkotuwa (DMRB Mudunkotuwa), a Full-Stack Software Engineer and G.C.E. O/L ICT Tutor in Sri Lanka specializing in ASP.NET Core, React, Next.js, and production AI systems.",
   keywords: [

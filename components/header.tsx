@@ -1,11 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import { NAV_ITEMS } from "@/data/general";
 import LogoButton from "./logo-button";
 import NavItem from "./nav-item";
 import ResumeButton from "./resume-button";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "./ui/sheet";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,40 +37,43 @@ export default function Header() {
           <ResumeButton />
         </div>
 
-        <button
-          type="button"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-nav"
-          onClick={() => setIsOpen((open) => !open)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors hover:border-accent md:hidden"
-        >
-          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
+        <Sheet open={isOpen} onOpenChange={setIsOpen}>
+          <SheetTrigger asChild>
+            <button
+              type="button"
+              aria-label="Open menu"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors hover:border-accent md:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[85vw] max-w-sm border-border bg-background p-0">
+            <SheetHeader className="border-b border-border/70 px-5 py-5 pr-14">
+              <SheetTitle className="font-heading text-lg text-foreground">Menu</SheetTitle>
+              <SheetDescription className="text-muted-foreground">
+                Navigate the portfolio
+              </SheetDescription>
+            </SheetHeader>
 
-      {isOpen && (
-        <div
-          id="mobile-nav"
-          className="border-t border-border/60 bg-background/95 px-4 py-4 md:hidden"
-        >
-          <nav className="mx-auto flex w-full max-w-6xl flex-col gap-4" aria-label="Mobile">
-            {NAV_ITEMS.map((item) => (
-              <NavItem
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="w-fit py-2 text-base"
-              >
-                {item.label}
-              </NavItem>
-            ))}
-            <div className="pt-2">
+            <nav className="flex flex-col gap-2 px-5 py-5" aria-label="Mobile">
+              {NAV_ITEMS.map((item) => (
+                <NavItem
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className="w-fit py-2 text-base"
+                >
+                  {item.label}
+                </NavItem>
+              ))}
+            </nav>
+
+            <div className="mt-auto border-t border-border/70 px-5 py-5">
               <ResumeButton />
             </div>
-          </nav>
-        </div>
-      )}
+          </SheetContent>
+        </Sheet>
+      </div>
     </header>
   );
 }

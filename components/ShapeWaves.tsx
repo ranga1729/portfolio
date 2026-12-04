@@ -366,7 +366,7 @@ export default function ShapeWaves({
   const applyMaskRef = useRef<() => void>(() => {});
   const onErrorRef = useRef<ShapeWavesProps['onError']>(onError);
 
-  settingsRef.current = {
+  const settings: ShapeWavesSettings = {
     text: String(text ?? ''),
     fontFamily,
     fontWeight,
@@ -393,7 +393,10 @@ export default function ShapeWaves({
     introKey,
     paused
   };
-  onErrorRef.current = onError;
+  useEffect(() => {
+    settingsRef.current = settings;
+    onErrorRef.current = onError;
+  });
 
   const settingsSignature = [
     shapes,

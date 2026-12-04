@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 
 const MAX_COLORS = 8;
 const BLOOM_LEVELS = 4;
@@ -410,8 +410,7 @@ const Lightfall = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wakeRef = useRef<(() => void) | null>(null);
   const settingsRef = useRef<Settings>(null as unknown as Settings);
-  const [generation, setGeneration] = useState(0);
-  settingsRef.current = {
+  const settings: Settings = {
     colors: (Array.isArray(colors) && colors.length ? colors : ['#ffffff']).slice(0, MAX_COLORS).map(String),
     backgroundColor: String(backgroundColor),
     speed,
@@ -439,6 +438,9 @@ const Lightfall = ({
     paused,
     dpr
   };
+  useEffect(() => {
+    settingsRef.current = settings;
+  });
 
   useEffect(() => {
     const container = containerRef.current;
@@ -463,7 +465,7 @@ const Lightfall = ({
     const onContextLost = (event: Event) => {
       event.preventDefault();
     };
-    const onContextRestored = () => setGeneration(value => value + 1);
+    const onContextRestored = () => { /* context restored */ };
     canvas.addEventListener('webglcontextlost', onContextLost);
     canvas.addEventListener('webglcontextrestored', onContextRestored);
 
@@ -802,7 +804,7 @@ const Lightfall = ({
       gl.deleteVertexArray(vao);
       if (!canvas.isConnected && !gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, [generation]);
+  }, []);
 
   useEffect(() => {
     wakeRef.current?.();

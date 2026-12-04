@@ -26,7 +26,7 @@ export default function ProfileImage() {
   const curtainScaleY = useTransform(smoothProgress, [0, 1], [1, 0]);
 
   // Subtle inverse zoom on the image for vertical depth during reveal
-  const scale = useTransform(smoothProgress, [0, 1], [1.08, 1]);
+  const scale = useTransform(smoothProgress, [0, 1], [1.05, 1]);
   const motionScale = prefersReducedMotion ? undefined : scale;
   const motionCurtainScaleY = prefersReducedMotion ? 0 : curtainScaleY;
 

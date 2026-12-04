@@ -14,11 +14,6 @@ export default function InstituteCard({
   institute,
   index,
 }: InstituteCardProps) {
-  const totalSessions = institute.schedules.reduce(
-    (count, day) => count + day.sessions.length,
-    0
-  );
-
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}

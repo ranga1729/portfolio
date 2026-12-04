@@ -20,8 +20,8 @@ export const ABOUTE_ME_SUB_TEXT = `
 export const NAV_ITEMS = [
   { label: "Projects", href: "/#projects" },
   { label: "Articles", href: "/#articles" },
-  { label: "Class-Schedule", href: "/class" },
   { label: "Contact", href: "/#contact" },
+  { label: "Class-Schedule", href: "/class" },
 ];
 
 export const TECH_STACK = [

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { BookOpen } from "lucide-react";
 
 interface ArticleCardCoverProps {
@@ -14,12 +15,13 @@ export default function ArticleCardCover({ src, alt }: ArticleCardCoverProps) {
   return (
     <div className="relative aspect-video w-full overflow-hidden border-b border-border/70 bg-background">
       {!hasError && src ? (
-        <img
+        <Image
           src={src}
           alt={alt}
-          loading="lazy"
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           onError={() => setHasError(true)}
-          className="h-full w-full object-cover grayscale-35 transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+          className="object-cover grayscale-35 transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_center,rgba(224,224,224,0.06)_0%,transparent_70%)] text-muted-foreground">

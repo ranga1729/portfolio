@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   AnimatePresence,
   motion,
@@ -60,10 +61,12 @@ export default function OrbitNode({
           onBlur={handleLeave}
           aria-label={`${item.name} (${item.category})`}
           className="group relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-border bg-card/90 p-2.5 shadow-md shadow-black/40 backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-foreground hover:bg-card focus-visible:scale-110 focus-visible:border-foreground focus-visible:outline-none"        >
-          <img
+          <Image
             src={item.iconUrl}
             alt={item.name}
-            loading="lazy"
+            width={24}
+            height={24}
+            unoptimized
             draggable={false}
             className="h-6 w-6 object-contain opacity-85 grayscale-25 transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0"
           />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import type { TechStackItem } from "@/data/general";
 import OrbitCore from "./orbit-core";
@@ -62,11 +63,13 @@ export default function OrbitFlow({ items }: OrbitFlowProps) {
                   key={item.name}
                   className="flex min-w-0 items-center gap-2.5 rounded-lg border border-border/70 bg-background/70 px-3 py-2"
                 >
-                  <img
+                  <Image
                     src={item.iconUrl}
                     alt=""
                     aria-hidden="true"
-                    loading="lazy"
+                    width={20}
+                    height={20}
+                    unoptimized
                     className="h-5 w-5 shrink-0 object-contain"
                   />
                   <span className="truncate text-sm text-foreground">

@@ -116,9 +116,9 @@ export default function HeroSection() {
             )}
           </div>
         </div>
-        <p className="mx-auto mt-5 max-w-2xl text-balance text-sm leading-relaxed text-muted-foreground sm:mt-6 sm:text-base">
-          Ranga Mudunkotuwa is a Full-Stack Software Engineer and G.C.E. O/L ICT Tutor based in Sri Lanka (Homagama / Habarakada).
-        </p>
+        {/* <p className="mx-auto mt-5 max-w-2xl text-balance text-sm leading-relaxed text-muted-foreground sm:mt-6 sm:text-base">
+          Full-Stack Software Engineer and G.C.E. O/L ICT Tutor based in Sri Lanka (Homagama / Habarakada).
+        </p> */}
       </div>
 
       {/* Decorative Bottom Scroll Indicator */}

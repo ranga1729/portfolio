@@ -44,7 +44,8 @@ export default function ProfileImage() {
           src={profile}
           alt="Ranga Mudunkotuwa - Full-Stack Software Engineer | ICT Tutor"
           className="w-full h-auto object-cover block"
-          priority
+          sizes="100vw"
+          quality={70}
         />
       </motion.div>
 

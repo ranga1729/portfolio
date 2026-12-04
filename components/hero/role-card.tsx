@@ -81,7 +81,7 @@ export default function RoleCard({
           src={image}
           alt={`${title} role illustration`}
           fill
-          sizes="(max-width: 768px) 100vw, 50vw"
+          sizes="(max-width: 640px) 288px, 430px"
           draggable={false}
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />

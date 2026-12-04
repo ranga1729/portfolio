@@ -16,6 +16,15 @@ export const metadata: Metadata = {
     description:
       "Grades 06-11 ICT class timetables at Siyes Institute (Homagama) and Thakshila Institute (Habarakada).",
     url: "/class",
+    type: "website",
+    images: [
+      {
+        url: "/images/profile_seo.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Ranga Mudunkotuwa - O/L ICT Class Schedule",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",

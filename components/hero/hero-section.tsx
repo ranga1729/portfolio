@@ -37,7 +37,7 @@ export default function HeroSection() {
 
       {/* Foreground Content Layer */}
       <div className="relative z-10 w-full px-4 text-center pointer-events-none sm:px-16">
-        <p className="mb-4 font-mono text-2xl sm:mb-5 sm:text-4xl lg:text-5xl">Hello, I&apos;m ,</p>
+        <p className="mb-4 font-mono text-2xl sm:mb-5 sm:text-4xl lg:text-5xl">Hello, I&apos;m</p>
         <h1 className="pointer-events-auto inline-block max-w-full font-heading text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
           <DecryptedText
             text="Ranga Mudunkotuwa"

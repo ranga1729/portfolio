@@ -81,7 +81,7 @@ export default function RoleCardsDeck() {
         onMouseEnter={() => setIsDeckHovered(true)}
         onMouseLeave={() => setIsDeckHovered(false)}
         style={{ perspective: 1100 }}
-        className="relative mt-6 flex h-64 w-full max-w-[18rem] items-center justify-center sm:mt-8 sm:h-75 sm:max-w-107.5"
+        className="relative mt-6 flex h-64 w-full max-w-[min(18rem,calc(100vw-3rem))] items-center justify-center sm:mt-8 sm:h-75 sm:max-w-107.5"
       >
         {ROLES.map((role, idx) => {
           const stackPosition = (idx - activeIndex + total) % total;

@@ -15,10 +15,10 @@ export default function SocialIcon({
       rel="noopener noreferrer"
       aria-label={`Visit Ranga Mudunkotuwa on ${label}`}
       className="
-        group relative flex min-h-28 flex-col
+        group relative flex min-h-24 flex-col
         items-center justify-center gap-3
         rounded-xl border border-white/8
-        bg-white/2.5 px-4 py-6
+        bg-white/2.5 px-3 py-5
         transition-all duration-300 ease-out
         hover:-translate-y-1
         hover:border-blue-400/40
@@ -29,6 +29,7 @@ export default function SocialIcon({
         focus-visible:ring-blue-400
         focus-visible:ring-offset-2
         focus-visible:ring-offset-[#08090D]
+        sm:min-h-28 sm:px-4 sm:py-6
       "
     >
       {/* External Link Indicator */}

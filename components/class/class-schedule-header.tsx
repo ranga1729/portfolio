@@ -7,7 +7,7 @@ export default function ClassScheduleHeader() {
     <div className="flex flex-col gap-4 border-b border-border pb-12">
       <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
         <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>O/l ICT - academic Year 2027</span>
+        <span>O/L ICT - Academic Year 2027</span>
       </div>
 
       <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -38,7 +38,7 @@ export default function ClassScheduleHeader() {
         <a
           href={`tel:${PERSONAL_NUMBER}`}
           aria-label={`Call ${PERSONAL_NUMBER} for other inquiries`}
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 font-mono text-xs text-foreground transition-colors duration-300 hover:border-accent focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 font-mono text-xs text-foreground transition-colors duration-300 hover:border-accent focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Phone
             className="h-3.5 w-3.5 text-muted-foreground"

@@ -20,7 +20,7 @@ export default function ExperienceCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.45, delay: index * 0.1 }}
-      className="rounded-xl border border-border bg-card/70 p-6 sm:p-8 transition-colors duration-300 hover:border-accent"
+      className="rounded-xl border border-border bg-card/70 p-5 transition-colors duration-300 hover:border-accent sm:p-8"
     >
       <CompanyHeader
         company={experience.company}

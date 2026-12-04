@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import PersonJsonLd from "@/components/person-json-ld";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const hostGrotesk = Host_Grotesk({
   variable: "--font-host-grotesk",
@@ -100,6 +101,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
+        <SpeedInsights />
       </body>
     </html>
   );

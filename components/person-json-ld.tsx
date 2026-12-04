@@ -2,7 +2,7 @@ import { PERSONAL_NUMBER } from "@/data/general";
 
 // components/person-json-ld.tsx
 export default function PersonJsonLd() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rangamudunkotuwa.vercel.app/";
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rangamudunkotuwa.vercel.app").replace(/\/$/, "");
 
   const schema = {
     "@context": "https://schema.org",
@@ -17,10 +17,10 @@ export default function PersonJsonLd() {
       ],
       url: siteUrl,
       image: `${siteUrl}/images/profile.jpg`,
-      telephone: {PERSONAL_NUMBER},
+      telephone: PERSONAL_NUMBER,
       jobTitle: ["Full-Stack Software Engineer", "ICT Tutor"],
       description:
-        "Full-Stack Software Engineer specializing in ASP.NET Core, React.js, Next.js, and AI integrations (RAG, Gemini API, MCP), and G.C.E. O/L ICT Tutor teaching Grades 06–11 in Homagama and Habarakada.",
+        "Full-Stack Software Engineer and G.C.E. O/L ICT Tutor in Sri Lanka specializing in ASP.NET Core, React/Next.js, and production AI integrations (RAG, Gemini API, MCP). Teaches ICT for Grades 06-11 in Homagama and Habarakada.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Homagama",
@@ -80,14 +80,14 @@ export default function PersonJsonLd() {
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "G.C.E. O/L ICT Classes (Grades 06–11)",
+        name: "G.C.E. O/L ICT Classes (Grades 06-11)",
         url: `${siteUrl}/class`,
         itemListElement: [
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Course",
-              name: "G.C.E. O/L ICT Classes — Siyes Institute (Homagama)",
+              name: "G.C.E. O/L ICT Classes - Siyes Institute (Homagama)",
               description:
                 "Weekly ICT classes for Grades 06 to 11 on Thursdays, Fridays, and Sundays at Siyes Institute, Homagama.",
               provider: {
@@ -100,9 +100,9 @@ export default function PersonJsonLd() {
             "@type": "Offer",
             itemOffered: {
               "@type": "Course",
-              name: "G.C.E. O/L ICT Classes — Thakshila Institute (Habarakada)",
+              name: "G.C.E. O/L ICT Classes - Thakshila Institute (Habarakada)",
               description:
-                "Weekly ICT classes for Grades 10 and 11 on Saturdays at Thakshila Institute, Habarakada.",
+                "Weekly ICT classes for Grades 06 to 11 on Saturdays at Thakshila Institute, Habarakada. Some grade times are to be finalized.",
               provider: {
                 "@type": "EducationalOrganization",
                 name: "Thakshila Institute",

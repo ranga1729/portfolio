@@ -1,20 +1,27 @@
 import ClassScheduleHeader from "@/components/class/class-schedule-header";
 import InstituteCard from "@/components/class/institute-card";
-import { INSTITUTE_SCHEDULES } from "@/data/general";
+import { INSTITUTE_SCHEDULES, PERSONAL_NUMBER } from "@/data/general";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "O/L ICT Class Schedule (2027) — Homagama & Habarakada",
+  title: "O/L ICT Class Schedule (2027) - Homagama & Habarakada",
   description:
-    "Weekly G.C.E. Ordinary Level (O/L) ICT class schedules by Ranga Mudunkotuwa for Grades 06–11 at Siyes Institute (Homagama) and Thakshila Institute (Habarakada). Call 0772123123 for inquiries.",
+    `Weekly G.C.E. Ordinary Level (O/L) ICT class schedules by Ranga Mudunkotuwa for Grades 06-11 at Siyes Institute (Homagama) and Thakshila Institute (Habarakada). Call ${PERSONAL_NUMBER} for inquiries.`,
   alternates: {
     canonical: "/class",
   },
   openGraph: {
     title: "O/L ICT Class Schedule | Ranga Mudunkotuwa",
     description:
-      "Grades 06–11 ICT class timetables at Siyes Institute (Homagama) and Thakshila Institute (Habarakada).",
+      "Grades 06-11 ICT class timetables at Siyes Institute (Homagama) and Thakshila Institute (Habarakada).",
     url: "/class",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "O/L ICT Class Schedule | Ranga Mudunkotuwa",
+    description:
+      `Weekly G.C.E. O/L ICT class schedule for Grades 06-11 in Homagama and Habarakada. Call ${PERSONAL_NUMBER} for inquiries.`,
+    images: ["/images/profile_seo.jpg"],
   },
 };
 

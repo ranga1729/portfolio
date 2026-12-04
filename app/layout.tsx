@@ -21,15 +21,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rangamudunkotuwa.vercel.app/";
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rangamudunkotuwa.vercel.app").replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  // metadataBase: new URL(SITE_URL),  
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ranga Mudunkotuwa | Full-Stack Software Engineer & AI Developer",
+    default: "Ranga Mudunkotuwa | Full-Stack Software Engineer & ICT Tutor",
     template: "%s | Ranga Mudunkotuwa",
   },
-  description: "Portfolio of Ranga Mudunkotuwa (DMRB Mudunkotuwa), Full-Stack Software Engineer specializing in ASP.NET Core, React, Next.js, and production AI systems.",
+  description:
+    "Portfolio of Ranga Mudunkotuwa (DMRB Mudunkotuwa), a Full-Stack Software Engineer and G.C.E. O/L ICT Tutor in Sri Lanka specializing in ASP.NET Core, React, Next.js, and production AI systems.",
   keywords: [
     "Ranga Mudunkotuwa",
     "Ranga Bandara",
@@ -40,8 +41,9 @@ export const metadata: Metadata = {
     "ASP.NET Core Developer",
     "Next.js Developer",
     "AI Engineer",
+    "ICT Tutor Sri Lanka",
     "ICT Class",
-    "OL ICT Class", 
+    "O/L ICT Class",
     "Homagama ICT Class",
   ],
   authors: [{ name: "Ranga Mudunkotuwa", url: SITE_URL }],
@@ -54,9 +56,9 @@ export const metadata: Metadata = {
     firstName: "Ranga",
     lastName: "Mudunkotuwa",
     username: "ranga1729",
-    title: "Ranga Mudunkotuwa — Full-Stack Software Engineer",
+    title: "Ranga Mudunkotuwa | Full-Stack Software Engineer & ICT Tutor",
     description:
-      "Full-Stack Software Engineer specializing in ASP.NET Core, React/Next.js, and AI integrations. UCSC B.I.T. undergraduate and former intern at FACTn Software & Calcey Technologies.",
+      "Full-Stack Software Engineer and ICT Tutor in Sri Lanka specializing in ASP.NET Core, React/Next.js, and production AI integrations.",
     url: SITE_URL,
     siteName: "Ranga Mudunkotuwa",
     images: [
@@ -64,15 +66,15 @@ export const metadata: Metadata = {
         url: "/images/profile_seo.jpg",
         width: 1200,
         height: 630,
-        alt: "Ranga Mudunkotuwa - Full-Stack Software Engineer | ICT Tutor",
+        alt: "Ranga Mudunkotuwa - Full-Stack Software Engineer & ICT Tutor",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ranga Mudunkotuwa | Full-Stack Software Engineer | ICT Tutor",
+    title: "Ranga Mudunkotuwa | Full-Stack Software Engineer & ICT Tutor",
     description:
-      "ASP.NET Core, Next.js, and production AI integrations (RAG, Gemini API, MCP).",
+      "Full-Stack Software Engineer and ICT Tutor specializing in ASP.NET Core, React/Next.js, and production AI integrations.",
     images: ["/images/profile_seo.jpg"],
   },
   robots: {

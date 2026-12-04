@@ -1,4 +1,7 @@
 
+"use client";
+
+import { useReducedMotion } from "motion/react";
 import { PERSONAL_EMAIL, PERSONAL_NUMBER, SOCIAL_LINKS } from "@/data/general";
 import SocialIcon from "./social-icon";
 import WhatsAppButton from "./WhatsAppButton";
@@ -6,6 +9,8 @@ import EmailButton from "./EmailButton";
 import Aurora from "@/components/background/Aurora";
 
 export default function ContactSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       id="contact"
@@ -20,7 +25,7 @@ export default function ContactSection() {
           colorStops={["#2563EB", "#7C3AED", "#0EA5E9"]}
           amplitude={1.1}
           blend={0.45}
-          speed={0.35}
+          speed={prefersReducedMotion ? 0 : 0.35}
           height={0.38}
           scale={1.2}
           glow={0.35}
@@ -28,6 +33,7 @@ export default function ContactSection() {
           layers={2}
           opacity={0.45}
           mouseInteraction={false}
+          paused={Boolean(prefersReducedMotion)}
         />
       </div>
 

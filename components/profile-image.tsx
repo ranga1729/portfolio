@@ -2,11 +2,12 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import profile from "@/public/images/profile.jpg";
 
 export default function ProfileImage() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   // Track scroll progress as the component enters and centers in the viewport
   const { scrollYProgress } = useScroll({
@@ -25,7 +26,9 @@ export default function ProfileImage() {
   const curtainScaleY = useTransform(smoothProgress, [0, 1], [1, 0]);
 
   // Subtle inverse zoom on the image for vertical depth during reveal
-  const scale = useTransform(smoothProgress, [0, 1], [1.14, 1]);
+  const scale = useTransform(smoothProgress, [0, 1], [1.08, 1]);
+  const motionScale = prefersReducedMotion ? undefined : scale;
+  const motionCurtainScaleY = prefersReducedMotion ? 0 : curtainScaleY;
 
   return (
     <section
@@ -34,7 +37,7 @@ export default function ProfileImage() {
     >
       {/* Full-Width Image Layer */}
       <motion.div
-        style={{ scale }}
+        style={motionScale ? { scale: motionScale } : undefined}
         className="w-full will-change-transform"
       >
         <Image
@@ -48,14 +51,14 @@ export default function ProfileImage() {
       {/* Upper Cover (Blends with HeroSection and retracts upward) */}
       <motion.div
         aria-hidden="true"
-        style={{ scaleY: curtainScaleY }}
+        style={{ scaleY: motionCurtainScaleY }}
         className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[24%] origin-top border-b border-border bg-background will-change-transform"
       />
 
       {/* Lower Cover (Blends with AboutMeSection and retracts downward) */}
       <motion.div
         aria-hidden="true"
-        style={{ scaleY: curtainScaleY }}
+        style={{ scaleY: motionCurtainScaleY }}
         className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[24%] origin-bottom border-t border-border bg-background will-change-transform"
       />
     </section>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, type PanInfo } from "motion/react";
+import { motion, useReducedMotion, type PanInfo } from "motion/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ROLES } from "@/data/general";
 import RoleCard from "./role-card";
 
@@ -10,6 +11,7 @@ const SWIPE_THRESHOLD = 75;
 export default function RoleCardsDeck() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDeckHovered, setIsDeckHovered] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const total = ROLES.length;
 
@@ -102,12 +104,16 @@ export default function RoleCardsDeck() {
                 scale: layer.scale,
                 opacity: layer.opacity,
               }}
-              transition={{
-                type: "spring",
-                stiffness: 260,
-                damping: 24,
-                mass: 0.9,
-              }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : {
+                      type: "spring",
+                      stiffness: 260,
+                      damping: 24,
+                      mass: 0.9,
+                    }
+              }
               style={{ zIndex: layer.zIndex }}
               className="absolute inset-0 will-change-transform"
             >
@@ -126,9 +132,9 @@ export default function RoleCardsDeck() {
         })}
       </div>
 
-      {/* Minimal Deck Controls & Role Indicator */}
-      {/* <div className="mt-6 flex w-full max-w-107.5 items-center justify-between px-1">
-        <div className="flex items-center gap-1.5">
+      {/* Deck Controls & Role Indicator */}
+      <div className="mt-5 flex w-full max-w-[min(18rem,calc(100vw-3rem))] items-center justify-between gap-3 px-1 sm:mt-6 sm:max-w-107.5">
+        <div className="flex items-center gap-2">
           {ROLES.map((role, idx) => {
             const selected = idx === activeIndex;
             return (
@@ -137,40 +143,42 @@ export default function RoleCardsDeck() {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Show ${role.title} role`}
-                className={`rounded-md border px-2 py-1 font-mono text-[11px] transition-colors duration-200 ${
+                aria-pressed={selected}
+                className={`h-2.5 rounded-full transition-all duration-200 ${
                   selected
-                    ? "border-accent bg-card text-foreground"
-                    : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
+                    ? "w-6 bg-foreground"
+                    : "w-2.5 bg-muted-foreground/40 hover:bg-muted-foreground/70"
                 }`}
-              >
-                {String(idx + 1).padStart(2, "0")}
-              </button>
+              />
             );
           })}
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="mr-1 hidden font-mono text-[11px] text-muted-foreground sm:inline">
-            Drag or click to cycle
+          <span className="hidden font-mono text-[11px] text-muted-foreground sm:inline">
+            Swipe or use arrows
           </span>
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous role"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-4 w-4" />
           </button>
           <button
             type="button"
             onClick={handleNext}
             aria-label="Next role"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
           >
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-4 w-4" />
           </button>
         </div>
-      </div> */}
+      </div>
+      <p className="mt-3 font-mono text-[11px] text-muted-foreground sm:hidden">
+        Swipe cards or tap arrows
+      </p>
     </div>
   );
 }

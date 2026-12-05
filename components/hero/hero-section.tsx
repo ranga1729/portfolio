@@ -35,7 +35,7 @@ export default function HeroSection() {
       <div className="absolute inset-0 z-0">
         <ShapeWaves
           text="1729"
-          fontFamily='Geist, "Geist Sans", system-ui, sans-serif'
+          fontFamily='Host Grotesk, system-ui, sans-serif'
           fontWeight={500}
           textSize={1}
           shapes="mixed"

@@ -27,7 +27,6 @@ Contact section intentionally uses a deeper blue/violet aurora treatment on a ne
 Fonts are loaded in `app/layout.tsx` via `next/font/google`:
 
 - **Host Grotesk** (`--font-host-grotesk`) — primary sans / headings (`font-sans`, `font-heading`)
-- **Geist Sans** (`--font-geist-sans`) — available variable
 - **Geist Mono** (`--font-geist-mono`) — mono labels/meta (`font-mono`)
 
 Usage patterns:

@@ -331,7 +331,7 @@ interface ShapeWavesSettings {
 
 export default function ShapeWaves({
   text = '',
-  fontFamily = 'Geist, "Geist Sans", system-ui, sans-serif',
+  fontFamily = 'Host Grotesk, system-ui, sans-serif',
   fontWeight = 500,
   textSize = 0.6,
   shapes = 'mixed',

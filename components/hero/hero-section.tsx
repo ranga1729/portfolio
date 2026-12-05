@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import { ROLES } from "@/data/general";
 import DecryptedText from "../animated-texts/DecryptedText";
 import RotatingText from "../animated-texts/RotatingText";
 import ScrollDownIndicator from "../scroll-down-indicator";
 import ShapeWaves from "../ShapeWaves";
+
+const ROLE_TITLES = ROLES.map((role) => role.title);
 
 export default function HeroSection() {
   const reducedMotion = useReducedMotion();
@@ -35,7 +38,7 @@ export default function HeroSection() {
       <div className="absolute inset-0 z-0">
         <ShapeWaves
           text="1729"
-          fontFamily='Host Grotesk, system-ui, sans-serif'
+          fontFamily="Host Grotesk, system-ui, sans-serif"
           fontWeight={500}
           textSize={1}
           shapes="mixed"
@@ -63,7 +66,9 @@ export default function HeroSection() {
 
       {/* Foreground Content Layer */}
       <div className="relative z-10 w-full px-4 text-center pointer-events-none sm:px-16">
-        <p className="mb-4 font-mono text-2xl sm:mb-5 sm:text-4xl lg:text-5xl">Hello, I&apos;m</p>
+        <p className="mb-4 font-mono text-2xl sm:mb-5 sm:text-4xl lg:text-5xl">
+          Hello, I&apos;m
+        </p>
         <h1 className="pointer-events-auto inline-block max-w-full font-heading text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
           {reduceMotion ? (
             <span className="text-foreground">Ranga Mudunkotuwa</span>
@@ -94,10 +99,12 @@ export default function HeroSection() {
           <div className="pointer-events-auto inline-flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 font-heading text-xl tracking-tight leading-[1.1] text-foreground sm:whitespace-nowrap sm:text-3xl lg:text-4xl">
             <span className="font-mono">I&apos;m a</span>
             {reduceMotion ? (
-              <span className="inline-flex font-bold">Developer</span>
+              <span className="inline-flex font-bold">
+                {ROLE_TITLES[0] ?? "Developer"}
+              </span>
             ) : (
               <RotatingText
-                texts={["Developer", "Teacher", "Student", "Guitarist"]}
+                texts={ROLE_TITLES}
                 effect="drop"
                 direction="up"
                 className="inline-flex font-bold"
@@ -116,9 +123,6 @@ export default function HeroSection() {
             )}
           </div>
         </div>
-        {/* <p className="mx-auto mt-5 max-w-2xl text-balance text-sm leading-relaxed text-muted-foreground sm:mt-6 sm:text-base">
-          Full-Stack Software Engineer and G.C.E. O/L ICT Tutor based in Sri Lanka (Homagama / Habarakada).
-        </p> */}
       </div>
 
       {/* Decorative Bottom Scroll Indicator */}

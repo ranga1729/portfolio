@@ -1,8 +1,15 @@
-import { PERSONAL_EMAIL, PERSONAL_NUMBER, SOCIAL_LINKS } from "@/data/general";
+import {
+  ARTICLES,
+  PERSONAL_EMAIL,
+  PERSONAL_NUMBER,
+  SOCIAL_LINKS,
+} from "@/data/general";
 
 // components/person-json-ld.tsx
 export default function PersonJsonLd() {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rangamudunkotuwa.vercel.app").replace(/\/$/, "");
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://rangamudunkotuwa.vercel.app"
+  ).replace(/\/$/, "");
 
   const schema = {
     "@context": "https://schema.org",
@@ -132,6 +139,16 @@ export default function PersonJsonLd() {
             },
           ],
         },
+        subjectOf: ARTICLES.map((article) => ({
+          "@type": "TechArticle",
+          headline: article.title,
+          description: article.description,
+          image: article.coverImage.startsWith("http")
+            ? article.coverImage
+            : `${siteUrl}${article.coverImage}`,
+          url: article.url,
+          author: { "@id": `${siteUrl}/#person` },
+        })),
         sameAs: SOCIAL_LINKS.map((link) => link.href),
       },
     ],

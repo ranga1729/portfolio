@@ -40,6 +40,11 @@ export const ROLES: RoleItem[] = [
     tag: "ASP.NET Core • React/Next • AI",
   },
   {
+    title: "Infras. & Network Enthusiast",
+    image: "/images/roles/network.webp",
+    tag: "SysAdmin • Cloud • Security",
+  },
+  {
     title: "Teacher",
     image: "/images/roles/teacher.webp",
     tag: "OL/AL ICT Tutor",
